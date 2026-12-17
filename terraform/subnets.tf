@@ -32,6 +32,27 @@ resource "aws_subnet" "private_2" {
   vpc_id            = aws_vpc.main.id
   cidr_block        = "10.0.4.0/24"
   availability_zone = "ap-south-1b"
+# Database subnet in Availability Zone A
+resource "aws_subnet" "database_1" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.5.0/24"
+  availability_zone = "ap-south-1a"
+
+  tags = {
+    Name = "database-subnet-1"
+  }
+}
+
+# Database subnet in Availability Zone B
+resource "aws_subnet" "database_2" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.6.0/24"
+  availability_zone = "ap-south-1b"
+
+  tags = {
+    Name = "database-subnet-2"
+  }
+}
 
   tags = {
     Name = "private-subnet-2"
