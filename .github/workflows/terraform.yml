@@ -27,7 +27,7 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v4
 
-       - name: Format Terraform Files
+      - name: Format Terraform Files
         run: terraform fmt -recursive
 
       - name: Check Terraform Formatting
